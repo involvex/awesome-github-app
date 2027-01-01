@@ -602,7 +602,9 @@ export default function FeedScreen() {
           refreshControl={
             <RefreshControl
               refreshing={isRefetching}
-              onRefresh={refetch}
+              onRefresh={() => {
+                void refetch();
+              }}
               tintColor={theme.primary}
             />
           }
@@ -629,7 +631,9 @@ export default function FeedScreen() {
           refreshControl={
             <RefreshControl
               refreshing={isReleasesRefetching}
-              onRefresh={refetchReleases}
+              onRefresh={() => {
+                void refetchReleases();
+              }}
               tintColor={theme.primary}
             />
           }

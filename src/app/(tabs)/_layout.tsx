@@ -25,7 +25,7 @@ export default function TabsLayout() {
             <Ionicons
               name="home"
               size={size}
-              color={color}
+              color={typeof color === "string" ? color : theme.primary}
             />
           ),
         }}
@@ -38,7 +38,7 @@ export default function TabsLayout() {
             <Ionicons
               name="compass"
               size={size}
-              color={color}
+              color={typeof color === "string" ? color : theme.primary}
             />
           ),
         }}
@@ -51,7 +51,7 @@ export default function TabsLayout() {
             <Ionicons
               name="notifications"
               size={size}
-              color={color}
+              color={typeof color === "string" ? color : theme.primary}
             />
           ),
         }}
@@ -64,7 +64,7 @@ export default function TabsLayout() {
             <Ionicons
               name="git-branch"
               size={size}
-              color={color}
+              color={typeof color === "string" ? color : theme.primary}
             />
           ),
         }}
@@ -77,7 +77,7 @@ export default function TabsLayout() {
             <Ionicons
               name="person"
               size={size}
-              color={color}
+              color={typeof color === "string" ? color : theme.primary}
             />
           ),
         }}

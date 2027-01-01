@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-A modern GitHub mobile client built with **Expo 57 (CNG)**, **React Native 0.86**, **Expo Router**, and **Uniwind** (Tailwind CSS for React Native). Uses **bun** as the package manager.
+A modern GitHub mobile client built with **Expo 58 (CNG)**, **React Native 0.88**, **Expo Router**, and **Uniwind** (Tailwind CSS for React Native). Uses **bun** as the package manager.
 
 ---
 
@@ -32,11 +32,11 @@ bun run prebuild   # format && lint:fix && typecheck
 ### Testing
 
 ```sh
-bun test                          # Run all tests
-bun test --watch                  # Watch mode
-bun test path/to/test             # Run a single test file
-bun test -t "test name"            # Run tests matching a pattern
-bun test --coverage                # With coverage
+bun run test                          # Run all tests
+bun run test --watch                  # Watch mode
+bun run test path/to/test             # Run a single test file
+bun run test -t "test name"            # Run tests matching a pattern
+bun run test --coverage                # With coverage
 ```
 
 ---
@@ -144,7 +144,7 @@ QueryClientProvider → ThemeProvider → ToastProvider → AuthProvider
 
 ## Testing
 
-- Preset: `jest-expo`, Environment: `jsdom`
+- Preset: `jest-expo` (React Native test environment; `jsdom` is incompatible with RN 0.88)
 - Path aliases: `@/*` maps to `src/*`
 - Test files: `*.test.tsx` or `*.test.ts`, co-locate with component
 - See `jest.setup.js` for existing mocks
@@ -154,7 +154,7 @@ QueryClientProvider → ThemeProvider → ToastProvider → AuthProvider
 ## Git Workflow
 
 1. Run `bun run prebuild` (format, lint:fix, typecheck)
-2. Run `bun test` to ensure tests pass
+2. Run `bun run test` to ensure tests pass (Jest; the Bun test runner cannot parse React Native 0.88)
 
 ---
 

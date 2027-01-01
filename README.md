@@ -1,10 +1,10 @@
 # awesome-github-app
 
-A modern, feature-rich GitHub mobile client — a beautiful alternative to the official GitHub app. Built with Expo 57, React 19, and Uniwind.
+A modern, feature-rich GitHub mobile client — a beautiful alternative to the official GitHub app. Built with Expo 58, React 19, and Uniwind.
 
-[![Expo](https://img.shields.io/badge/Expo-57-blue)](https://expo.dev)
-[![React Native](https://img.shields.io/badge/React%20Native-0.86-blue)](https://reactnative.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)](https://typescriptlang.org)
+[![Expo](https://img.shields.io/badge/Expo-58-blue)](https://expo.dev)
+[![React Native](https://img.shields.io/badge/React%20Native-0.88-blue)](https://reactnative.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue)](https://typescriptlang.org)
 
 ---
 
@@ -70,7 +70,7 @@ A modern, feature-rich GitHub mobile client — a beautiful alternative to the o
 
 | Layer          | Library                                           |
 | -------------- | ------------------------------------------------- |
-| Framework      | Expo 57 (CNG) · Expo Router                       |
+| Framework      | Expo 58 (CNG) · Expo Router                       |
 | UI / Styling   | React Native + Uniwind (Tailwind CSS)             |
 | Icons          | expo-vector-icons (Ionicons)                      |
 | Images         | expo-image                                        |

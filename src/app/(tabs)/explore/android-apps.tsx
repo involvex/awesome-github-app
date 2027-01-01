@@ -196,7 +196,7 @@ export default function AndroidAppsScreen() {
                 style={{ paddingVertical: 16 }}
                 color={theme.primary}
               />
-            ) : null
+            ) : undefined
           }
           ListEmptyComponent={
             <View style={styles.emptyState}>

@@ -146,7 +146,7 @@ export default function ProfileMenuScreen() {
                 style={{ paddingVertical: 10 }}
                 color={theme.primary}
               />
-            ) : null
+            ) : undefined
           }
           refreshControl={
             <RefreshControl
