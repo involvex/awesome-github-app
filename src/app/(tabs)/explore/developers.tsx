@@ -78,7 +78,7 @@ export default function DevelopersScreen() {
           ListFooterComponent={
             isFetchingNextPage ? (
               <ActivityIndicator style={{ padding: 16 }} />
-            ) : null
+            ) : undefined
           }
           renderItem={({ item }) => (
             <Pressable

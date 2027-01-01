@@ -253,7 +253,9 @@ export default function ReposScreen() {
           refreshControl={
             <RefreshControl
               refreshing={isRefetching}
-              onRefresh={refetch}
+              onRefresh={() => {
+                void refetch();
+              }}
             />
           }
           ListEmptyComponent={

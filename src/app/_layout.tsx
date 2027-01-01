@@ -12,6 +12,15 @@ import { Platform } from "react-native";
 import { Stack } from "expo-router";
 import { useEffect } from "react";
 
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowBanner: false,
+    shouldShowList: false,
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+  }),
+});
+
 function RootLayoutNav() {
   const { isAuthenticated, isLoading } = useAuth();
   const theme = useAppTheme();

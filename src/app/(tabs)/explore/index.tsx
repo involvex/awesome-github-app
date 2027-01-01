@@ -567,7 +567,7 @@ export default function ExploreScreen() {
                     style={{ paddingVertical: 16 }}
                     color={theme.primary}
                   />
-                ) : null
+                ) : undefined
               }
               ListEmptyComponent={
                 <View style={styles.emptyState}>
