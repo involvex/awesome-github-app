@@ -61,7 +61,7 @@ A modern, feature-rich GitHub mobile client — a beautiful alternative to the o
 
 ### ⚙️ Settings
 
-- Theme: Light · Dark · System
+- Theme: System, GitHub Light/Dark, Glass Light/Dark, and Midnight OLED
 - Sign out
 
 ---
