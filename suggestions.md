@@ -1,5 +1,7 @@
 # Feature Suggestions — awesome-github-app
 
+> **Superseded:** current priorities live in [`ROADMAP.md`](./ROADMAP.md). This file is kept as the historical backlog.
+
 ## Overview
 
 This report identifies high-impact improvements, missing features, and optimizations for the **awesome-github-app** GitHub mobile client. Suggestions are grouped by priority and include specific implementation notes where applicable. Items marked **[DONE]** have been implemented in recent commits.
