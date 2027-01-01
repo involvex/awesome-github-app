@@ -23,6 +23,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { getScreenBackground, useAppTheme } from "../../../../lib/theme";
 import { FileViewer } from "../../../../components/repo/FileViewer";
 import { LanguageDot } from "../../../../components/ui/LanguageDot";
 import { Markdown } from "../../../../components/ui/Markdown";
@@ -31,7 +32,6 @@ import { useToast } from "../../../../contexts/ToastContext";
 import { useAuth } from "../../../../contexts/AuthContext";
 import { toSafeGitHubUrl } from "../../../../lib/security";
 import { Avatar } from "../../../../components/ui/Avatar";
-import { useAppTheme } from "../../../../lib/theme";
 import { Ionicons } from "@expo/vector-icons";
 import * as Clipboard from "expo-clipboard";
 import { useState } from "react";
@@ -1146,7 +1146,12 @@ export default function RepoDetailScreen() {
 
   if (isLoading || !data) {
     return (
-      <View style={[styles.container, { backgroundColor: theme.background }]}>
+      <View
+        style={[
+          styles.container,
+          { backgroundColor: getScreenBackground(theme) },
+        ]}
+      >
         <ActivityIndicator
           style={styles.loader}
           color={theme.primary}
@@ -1156,7 +1161,12 @@ export default function RepoDetailScreen() {
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: getScreenBackground(theme) },
+      ]}
+    >
       <ForkSuccessModal
         fork={forkResult}
         visible={!!forkResult}

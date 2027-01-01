@@ -4,6 +4,10 @@
 
 A modern GitHub mobile client built with **Expo 58 (CNG)**, **React Native 0.88**, **Expo Router**, and **Uniwind** (Tailwind CSS for React Native). Uses **bun** as the package manager.
 
+## Current work
+
+Theme tokens live in `src/lib/theme.ts` (`useAppTheme()`). Uniwind CSS variables in `src/global.css` must stay aligned with that registry. Glass chrome uses `GlassView` (`expo-glass-effect` on supported iOS, `expo-blur` elsewhere). Register extra Uniwind themes in `metro.config.js`.
+
 ---
 
 ## Commands

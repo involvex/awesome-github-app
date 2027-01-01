@@ -9,6 +9,7 @@ import { spacing, iconSize } from "../../lib/design/tokens";
 import { Ionicons } from "@expo/vector-icons";
 import { useAppTheme } from "../../lib/theme";
 import { useRouter } from "expo-router";
+import { GlassView } from "./GlassView";
 
 export interface HeaderAction {
   icon: keyof typeof Ionicons.glyphMap;
@@ -68,8 +69,10 @@ export function Header({
     }
   };
 
+  const Container = theme.isGlass && !transparent ? GlassView : View;
+
   return (
-    <View
+    <Container
       style={[
         styles.container,
         {
@@ -140,7 +143,7 @@ export function Header({
           )}
         </View>
       </View>
-    </View>
+    </Container>
   );
 }
 

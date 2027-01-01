@@ -13,13 +13,13 @@ import {
   useUnstarRepo,
   type RepoFilter,
 } from "../../../lib/api/hooks";
+import { getScreenBackground, useAppTheme } from "../../../lib/theme";
 import { SkeletonCard, EmptyState } from "../../../components/ui";
 import { LanguageDot } from "../../../components/ui/LanguageDot";
 import { ChipFilter } from "../../../components/ui/ChipFilter";
 import { useToast } from "../../../contexts/ToastContext";
 import { StatBar } from "../../../components/ui/StatBar";
 import { getItem, setItem } from "../../../lib/storage";
-import { useAppTheme } from "../../../lib/theme";
 import { formatDistanceToNow } from "date-fns";
 import { haptic } from "../../../lib/haptics";
 import { Ionicons } from "@expo/vector-icons";
@@ -188,7 +188,12 @@ export default function ReposScreen() {
     : allRepos;
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: getScreenBackground(theme) },
+      ]}
+    >
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
         <Text style={[styles.headerTitle, { color: theme.text }]}>
           Repositories

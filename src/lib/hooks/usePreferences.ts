@@ -1,8 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useState, useEffect } from "react";
 
-type ThemeMode = "light" | "dark" | "system";
-
 const PREFERENCES_STORAGE_KEY = "@app_preferences";
 
 /**
@@ -11,9 +9,6 @@ const PREFERENCES_STORAGE_KEY = "@app_preferences";
  * All user-configurable preferences in the app
  */
 export interface AppPreferences {
-  // Theme
-  themeMode: ThemeMode;
-
   // Content
   defaultFeedView: "activity" | "repos";
   dateFormat: "relative" | "absolute";
@@ -34,7 +29,6 @@ export interface AppPreferences {
  * Default preferences
  */
 const defaultPreferences: AppPreferences = {
-  themeMode: "system",
   defaultFeedView: "activity",
   dateFormat: "relative",
   pushEnabled: true,
@@ -44,6 +38,14 @@ const defaultPreferences: AppPreferences = {
   crashReportingEnabled: true,
 };
 
+function stripLegacyThemeMode(
+  parsed: Record<string, unknown>,
+): Partial<AppPreferences> {
+  const rest = { ...parsed };
+  delete rest.themeMode;
+  return rest as Partial<AppPreferences>;
+}
+
 /**
  * Load preferences from AsyncStorage
  */
@@ -51,9 +53,9 @@ async function loadPreferences(): Promise<AppPreferences> {
   try {
     const stored = await AsyncStorage.getItem(PREFERENCES_STORAGE_KEY);
     if (stored) {
-      const parsed = JSON.parse(stored);
+      const parsed = JSON.parse(stored) as Record<string, unknown>;
       // Merge with defaults to handle new preference additions
-      return { ...defaultPreferences, ...parsed };
+      return { ...defaultPreferences, ...stripLegacyThemeMode(parsed) };
     }
   } catch (error) {
     console.error("Failed to load preferences:", error);

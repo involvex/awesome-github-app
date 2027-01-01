@@ -15,12 +15,12 @@ import {
 } from "react-native";
 import { refreshPrInboxWidget } from "../../../lib/widgets/backgroundSync";
 import { Badge, SkeletonCard, EmptyState } from "../../../components/ui";
+import { getScreenBackground, useAppTheme } from "../../../lib/theme";
 import { syncNotificationsToWidget } from "../../../lib/widgetData";
 import { parseNotificationTarget } from "../../../lib/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useToast } from "../../../contexts/ToastContext";
 import { toSafeGitHubUrl } from "../../../lib/security";
-import { useAppTheme } from "../../../lib/theme";
 import { formatDistanceToNow } from "date-fns";
 import { haptic } from "../../../lib/haptics";
 import { Ionicons } from "@expo/vector-icons";
@@ -212,7 +212,12 @@ export default function NotificationsScreen() {
   }, []);
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: getScreenBackground(theme) },
+      ]}
+    >
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
         <View style={styles.headerRow}>
           <Text style={[styles.headerTitle, { color: theme.text }]}>

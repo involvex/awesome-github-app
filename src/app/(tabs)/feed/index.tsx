@@ -9,12 +9,12 @@ import {
   Text,
   View,
 } from "react-native";
+import { getScreenBackground, useAppTheme } from "../../../lib/theme";
 import { useActivity, useReleases } from "../../../lib/api/hooks";
 import { syncReleasesWidget } from "../../../lib/widgets/sync";
 import { Avatar, ReleaseCard } from "../../../components/ui";
 import { useAuth } from "../../../contexts/AuthContext";
 import { useEffect, useMemo, useState } from "react";
-import { useAppTheme } from "../../../lib/theme";
 import { formatDistanceToNow } from "date-fns";
 import { haptic } from "../../../lib/haptics";
 import { Ionicons } from "@expo/vector-icons";
@@ -499,7 +499,12 @@ export default function FeedScreen() {
   const refetch = tab === "activity" ? refetchActivity : refetchReleases;
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: getScreenBackground(theme) },
+      ]}
+    >
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
         <Text style={[styles.headerTitle, { color: theme.text }]}>Feed</Text>
         {tab === "activity" && (

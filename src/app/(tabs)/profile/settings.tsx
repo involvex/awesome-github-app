@@ -13,6 +13,11 @@ import {
   Pressable,
   Linking,
 } from "react-native";
+import {
+  THEME_SELECTION_LABELS,
+  getScreenBackground,
+  useAppTheme,
+} from "../../../lib/theme";
 import { SegmentedControl } from "../../../components/ui/SegmentedControl";
 import { SettingsRow } from "../../../components/ui/SettingsRow";
 import type { PrInboxFilter } from "../../../lib/api/prInbox";
@@ -21,13 +26,10 @@ import { useTheme } from "../../../contexts/ThemeContext";
 import { Section } from "../../../components/ui/Section";
 import { useAuth } from "../../../contexts/AuthContext";
 import { usePreferences } from "../../../lib/hooks";
-import { useAppTheme } from "../../../lib/theme";
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import { useRouter } from "expo-router";
 import Constants from "expo-constants";
-
-type ThemeMode = "light" | "dark" | "system";
 
 type PrFilterKind = PrInboxFilter["kind"];
 
@@ -35,7 +37,7 @@ export default function SettingsScreen() {
   const theme = useAppTheme();
   const router = useRouter();
   const { signOut, user } = useAuth();
-  const { themeMode, setThemeMode } = useTheme();
+  const { themeSelection } = useTheme();
   const { preferences, updatePreference } = usePreferences();
   const [prFilterKind, setPrFilterKind] = useState<PrFilterKind>("all");
 
@@ -58,11 +60,6 @@ export default function SettingsScreen() {
     })();
   };
 
-  const handleThemeChange = (mode: ThemeMode) => {
-    setThemeMode(mode);
-    updatePreference("themeMode", mode);
-  };
-
   const handleSignOut = () => {
     Alert.alert("Sign out", "Are you sure you want to sign out?", [
       { text: "Cancel", style: "cancel" },
@@ -76,27 +73,9 @@ export default function SettingsScreen() {
     ]);
   };
 
-  const themeOptions = [
-    {
-      label: "Light",
-      value: "light" as ThemeMode,
-      icon: "sunny-outline" as const,
-    },
-    {
-      label: "Dark",
-      value: "dark" as ThemeMode,
-      icon: "moon-outline" as const,
-    },
-    {
-      label: "Auto",
-      value: "system" as ThemeMode,
-      icon: "phone-portrait-outline" as const,
-    },
-  ];
-
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: theme.background }}
+      style={{ flex: 1, backgroundColor: getScreenBackground(theme) }}
       contentContainerStyle={styles.scroll}
     >
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
@@ -117,16 +96,12 @@ export default function SettingsScreen() {
         title="Appearance"
         style={styles.section}
       >
-        <View style={styles.segmentedControlWrapper}>
-          <Text style={[styles.label, { color: theme.subtle }]}>Theme</Text>
-          <SegmentedControl
-            options={themeOptions}
-            value={themeMode}
-            onChange={handleThemeChange}
-            size="md"
-            fullWidth
-          />
-        </View>
+        <SettingsRow
+          icon="color-palette-outline"
+          label="Theme"
+          value={THEME_SELECTION_LABELS[themeSelection]}
+          onPress={() => router.push("/settings/theme")}
+        />
       </Section>
 
       <Section

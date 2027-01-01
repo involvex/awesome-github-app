@@ -1,7 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { getScreenBackground, useAppTheme } from "../../lib/theme";
 import { usePreferences } from "../../lib/hooks";
 import { Ionicons } from "@expo/vector-icons";
-import { useAppTheme } from "../../lib/theme";
 import { useRouter } from "expo-router";
 
 const options = [
@@ -21,7 +21,7 @@ export default function DateFormatSettings() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: theme.background }}
+      style={{ flex: 1, backgroundColor: getScreenBackground(theme) }}
       contentContainerStyle={styles.content}
     >
       <View style={[styles.header, { borderBottomColor: theme.border }]}>

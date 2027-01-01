@@ -5,16 +5,21 @@ import {
   Text,
   View,
 } from "react-native";
+import { getScreenBackground, useAppTheme } from "../../lib/theme";
 import { useAuth } from "../../contexts/AuthContext";
 import { Ionicons } from "@expo/vector-icons";
-import { useAppTheme } from "../../lib/theme";
 
 export default function LoginScreen() {
   const { signIn, isLoading } = useAuth();
   const theme = useAppTheme();
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: getScreenBackground(theme) },
+      ]}
+    >
       <View style={styles.hero}>
         <Ionicons
           name="logo-github"

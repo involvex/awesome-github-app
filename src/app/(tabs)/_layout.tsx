@@ -12,7 +12,11 @@ export default function TabsLayout() {
         tabBarActiveTintColor: theme.primary,
         tabBarInactiveTintColor: theme.subtle,
         tabBarStyle: {
-          backgroundColor: theme.surface,
+          backgroundColor: theme.isGlass
+            ? theme.scheme === "dark"
+              ? "rgba(10, 18, 32, 0.72)"
+              : "rgba(255, 255, 255, 0.72)"
+            : theme.surface,
           borderTopColor: theme.border,
         },
       }}

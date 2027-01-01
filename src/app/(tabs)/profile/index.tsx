@@ -13,6 +13,7 @@ import {
   SkeletonContributionGraph,
 } from "../../../components/ui";
 import type { ContributionDay, ContributionWeek } from "../../../lib/api/hooks";
+import { getScreenBackground, useAppTheme } from "../../../lib/theme";
 import { LanguageDot } from "../../../components/ui/LanguageDot";
 import { useToast } from "../../../contexts/ToastContext";
 import { useContributions } from "../../../lib/api/hooks";
@@ -20,7 +21,6 @@ import { StatBar } from "../../../components/ui/StatBar";
 import { useAuth } from "../../../contexts/AuthContext";
 import { usePinnedRepos } from "../../../lib/api/hooks";
 import { useQueryClient } from "@tanstack/react-query";
-import { useAppTheme } from "../../../lib/theme";
 import { haptic } from "../../../lib/haptics";
 import { Ionicons } from "@expo/vector-icons";
 import * as Clipboard from "expo-clipboard";
@@ -118,7 +118,7 @@ export default function ProfileScreen() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: theme.background }}
+      style={{ flex: 1, backgroundColor: getScreenBackground(theme) }}
       contentContainerStyle={styles.scroll}
       refreshControl={
         <RefreshControl

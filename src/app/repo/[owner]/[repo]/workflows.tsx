@@ -17,9 +17,9 @@ import {
   Text,
   View,
 } from "react-native";
+import { getScreenBackground, useAppTheme } from "../../../../lib/theme";
 import { EmptyState } from "../../../../components/ui/EmptyState";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useAppTheme } from "../../../../lib/theme";
 import { formatDistanceToNow } from "date-fns";
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
@@ -276,7 +276,12 @@ export default function WorkflowsScreen() {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: getScreenBackground(theme) },
+      ]}
+    >
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
         <Pressable
           onPress={() => router.back()}

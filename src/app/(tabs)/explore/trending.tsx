@@ -4,6 +4,7 @@ import {
   type TrendingPeriod,
 } from "../../../lib/api/hooks";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { getScreenBackground, useAppTheme } from "../../../lib/theme";
 import { ChipFilter } from "../../../components/ui/ChipFilter";
 import { SkeletonCard } from "../../../components/ui/Skeleton";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -11,7 +12,6 @@ import { TrendingCard } from "../../../components/explore";
 import { useToast } from "../../../contexts/ToastContext";
 import { useFavorites } from "../../../lib/favorites";
 import { useEffect, useMemo, useState } from "react";
-import { useAppTheme } from "../../../lib/theme";
 import { Ionicons } from "@expo/vector-icons";
 
 const PERIODS: { label: string; value: TrendingPeriod }[] = [
@@ -123,7 +123,12 @@ export default function TrendingScreen() {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: getScreenBackground(theme) },
+      ]}
+    >
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
         <Pressable
           onPress={() => router.back()}

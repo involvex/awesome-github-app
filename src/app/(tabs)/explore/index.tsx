@@ -13,6 +13,7 @@ import type {
   SearchUserItem,
   RepoSortOption,
 } from "../../../lib/api/hooks";
+import { getScreenBackground, useAppTheme } from "../../../lib/theme";
 import { LanguageDot } from "../../../components/ui/LanguageDot";
 import { useSearch, useTrending } from "../../../lib/api/hooks";
 import { SkeletonCard } from "../../../components/ui/Skeleton";
@@ -25,7 +26,6 @@ import { StatBar } from "../../../components/ui/StatBar";
 import { Avatar } from "../../../components/ui/Avatar";
 import { useFavorites } from "../../../lib/favorites";
 import { ChipFilter } from "../../../components/ui";
-import { useAppTheme } from "../../../lib/theme";
 import { haptic } from "../../../lib/haptics";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -287,7 +287,12 @@ export default function ExploreScreen() {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: getScreenBackground(theme) },
+      ]}
+    >
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
         <View style={styles.headerRow}>
           {!!(activeQuery || incomingQuery) && (

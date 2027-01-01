@@ -8,11 +8,11 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { getScreenBackground, useAppTheme } from "../../../../lib/theme";
 import { SettingsRow } from "../../../../components/ui/SettingsRow";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Section } from "../../../../components/ui/Section";
 import { useRepo } from "../../../../lib/api/hooks";
-import { useAppTheme } from "../../../../lib/theme";
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
 
@@ -33,7 +33,7 @@ export default function PagesScreen() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: theme.background }}
+      style={{ flex: 1, backgroundColor: getScreenBackground(theme) }}
       contentContainerStyle={styles.scroll}
     >
       <View style={[styles.header, { borderBottomColor: theme.border }]}>

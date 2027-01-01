@@ -6,11 +6,11 @@ import {
   Text,
   View,
 } from "react-native";
+import { getScreenBackground, useAppTheme } from "../../../lib/theme";
 import { ChipFilter } from "../../../components/ui/ChipFilter";
 import type { SearchUserItem } from "../../../lib/api/hooks";
 import { Avatar } from "../../../components/ui/Avatar";
 import { useSearch } from "../../../lib/api/hooks";
-import { useAppTheme } from "../../../lib/theme";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
@@ -39,7 +39,12 @@ export default function DevelopersScreen() {
   const users = data?.pages.flatMap(p => p as SearchUserItem[]) ?? [];
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: getScreenBackground(theme) },
+      ]}
+    >
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
         <Pressable
           onPress={() => router.back()}
