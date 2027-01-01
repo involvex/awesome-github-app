@@ -61,7 +61,7 @@ A modern, feature-rich GitHub mobile client — a beautiful alternative to the o
 
 ### ⚙️ Settings
 
-- Theme: Light · Dark · System
+- Theme: System, GitHub Light/Dark, Glass Light/Dark, and Midnight OLED
 - Sign out
 
 ---
@@ -228,13 +228,7 @@ src/
 
 ## Roadmap
 
-See [`suggestions.md`](./suggestions.md) for the full feature backlog. Current priorities:
-
-- Issues & PRs list screens
-- Unit tests for API hooks
-- Skeleton loaders across all list screens
-- Optimistic updates + haptic feedback
-- Notification, PR inbox, and releases home screen widgets (Android)
+See [`ROADMAP.md`](./ROADMAP.md) for current priorities. [`suggestions.md`](./suggestions.md) remains the historical backlog.
 
 ### Home screen widgets (Android)
 
