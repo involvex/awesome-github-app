@@ -15,10 +15,10 @@ import {
   useUpdateRepo,
   useUpdateTopics,
 } from "../../../../lib/api/hooks";
+import { getScreenBackground, useAppTheme } from "../../../../lib/theme";
 import { SettingsRow } from "../../../../components/ui/SettingsRow";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Section } from "../../../../components/ui/Section";
-import { useAppTheme } from "../../../../lib/theme";
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
 
@@ -103,7 +103,7 @@ export default function RepoSettingsScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: theme.background }}
+      style={{ flex: 1, backgroundColor: getScreenBackground(theme) }}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView contentContainerStyle={styles.scroll}>

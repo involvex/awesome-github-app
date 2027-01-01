@@ -87,6 +87,37 @@ jest.mock("react-native-reanimated", () =>
   require("react-native-reanimated/mock"),
 );
 
+jest.mock("uniwind", () => ({
+  Uniwind: {
+    setTheme: jest.fn(),
+    currentTheme: "light",
+    hasAdaptiveThemes: true,
+  },
+  useUniwind: () => ({ theme: "light", hasAdaptiveThemes: true }),
+}));
+
+jest.mock("expo-blur", () => {
+  const React = require("react");
+  const { View } = require("react-native");
+  return {
+    BlurView: ({ children, ...props }) =>
+      React.createElement(View, props, children),
+    BlurTargetView: ({ children, ...props }) =>
+      React.createElement(View, props, children),
+  };
+});
+
+jest.mock("expo-glass-effect", () => {
+  const React = require("react");
+  const { View } = require("react-native");
+  return {
+    GlassView: ({ children, ...props }) =>
+      React.createElement(View, props, children),
+    isLiquidGlassAvailable: () => false,
+    isGlassEffectAPIAvailable: () => false,
+  };
+});
+
 jest.mock("expo-notifications", () => ({
   getPermissionsAsync: jest.fn().mockResolvedValue({ status: "granted" }),
   requestPermissionsAsync: jest.fn().mockResolvedValue({ status: "granted" }),

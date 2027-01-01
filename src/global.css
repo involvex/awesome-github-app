@@ -1,27 +1,63 @@
 @import "tailwindcss";
 @import "uniwind";
 
-/* Custom Magic Expo theme variables */
-:root {
-  --color-primary: #007aff;
-  --color-secondary: #5856d6;
-  --color-accent: #ff9500;
-  --color-background: #ffffff;
-  --color-card: #f2f2f7;
-  --color-text: #000000;
-  --color-text-secondary: #8e8e93;
-  --color-border: #c6c6c8;
-}
+@layer theme {
+  :root {
+    @variant light {
+      --color-primary: #0969da;
+      --color-secondary: #57606a;
+      --color-accent: #9a6700;
+      --color-background: #f6f8fa;
+      --color-card: #ffffff;
+      --color-text: #1f2328;
+      --color-text-secondary: #57606a;
+      --color-border: #d0d7de;
+    }
 
-.dark {
-  --color-primary: #0a84ff;
-  --color-secondary: #5e5ce6;
-  --color-accent: #ff9f0a;
-  --color-background: #000000;
-  --color-card: #1c1c1e;
-  --color-text: #ffffff;
-  --color-text-secondary: #8e8e93;
-  --color-border: #38383a;
+    @variant dark {
+      --color-primary: #58a6ff;
+      --color-secondary: #8b949e;
+      --color-accent: #d29922;
+      --color-background: #0d1117;
+      --color-card: #161b22;
+      --color-text: #e6edf3;
+      --color-text-secondary: #8b949e;
+      --color-border: #30363d;
+    }
+
+    @variant glass-light {
+      --color-primary: #0969da;
+      --color-secondary: #57606a;
+      --color-accent: #9a6700;
+      --color-background: #e8f1fb;
+      --color-card: rgba(255, 255, 255, 0.55);
+      --color-text: #1f2328;
+      --color-text-secondary: #57606a;
+      --color-border: rgba(255, 255, 255, 0.45);
+    }
+
+    @variant glass-dark {
+      --color-primary: #58a6ff;
+      --color-secondary: #8b949e;
+      --color-accent: #d29922;
+      --color-background: #0a1220;
+      --color-card: rgba(22, 27, 34, 0.52);
+      --color-text: #e6edf3;
+      --color-text-secondary: #8b949e;
+      --color-border: rgba(255, 255, 255, 0.14);
+    }
+
+    @variant midnight {
+      --color-primary: #58a6ff;
+      --color-secondary: #a3a3a3;
+      --color-accent: #d29922;
+      --color-background: #000000;
+      --color-card: #0a0a0a;
+      --color-text: #f2f2f2;
+      --color-text-secondary: #a3a3a3;
+      --color-border: #1f1f1f;
+    }
+  }
 }
 
 @layer utilities {

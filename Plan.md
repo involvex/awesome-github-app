@@ -1,5 +1,7 @@
 # awesome-github-app — Implementation Plan
 
+> **Superseded:** current priorities live in [`ROADMAP.md`](./ROADMAP.md). This file is kept for history.
+
 ## Overview
 
 Build a feature-rich, modern GitHub mobile client as a superior alternative to the official GitHub app. The app targets an audience of active developers who want fast navigation, a beautiful feed, powerful exploration with lots of filters, and full repo management from their phone.

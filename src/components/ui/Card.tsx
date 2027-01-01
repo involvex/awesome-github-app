@@ -1,19 +1,20 @@
 import { StyleSheet, View } from "react-native";
 import type { PropsWithChildren } from "react";
 import { useAppTheme } from "../../lib/theme";
+import { GlassView } from "./GlassView";
 
 export function Card({ children }: PropsWithChildren) {
   const theme = useAppTheme();
-  return (
-    <View
-      style={[
-        styles.card,
-        { backgroundColor: theme.surface, borderColor: theme.border },
-      ]}
-    >
-      {children}
-    </View>
-  );
+  const cardStyle = [
+    styles.card,
+    { backgroundColor: theme.surface, borderColor: theme.border },
+  ];
+
+  if (theme.isGlass) {
+    return <GlassView style={cardStyle}>{children}</GlassView>;
+  }
+
+  return <View style={cardStyle}>{children}</View>;
 }
 
 const styles = StyleSheet.create({

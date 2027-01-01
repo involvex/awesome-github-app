@@ -1,8 +1,8 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { getScreenBackground, useAppTheme } from "../../../lib/theme";
 import { ChipFilter } from "../../../components/ui/ChipFilter";
 import { useToast } from "../../../contexts/ToastContext";
 import { useFavorites } from "../../../lib/favorites";
-import { useAppTheme } from "../../../lib/theme";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
@@ -112,7 +112,12 @@ export default function TopicsScreen() {
   const { showToast } = useToast();
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: getScreenBackground(theme) },
+      ]}
+    >
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
         <Pressable
           onPress={() => router.back()}

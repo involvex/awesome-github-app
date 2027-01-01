@@ -6,13 +6,13 @@ import {
   View,
   Pressable,
 } from "react-native";
+import { getScreenBackground, useAppTheme } from "../../lib/theme";
 import { useToast } from "../../contexts/ToastContext";
 import { Avatar } from "../../components/ui/Avatar";
 import { useLocalSearchParams } from "expo-router";
 import { getOctokit } from "../../lib/api/github";
 import { useQuery } from "@tanstack/react-query";
 import { Ionicons } from "@expo/vector-icons";
-import { useAppTheme } from "../../lib/theme";
 import * as Clipboard from "expo-clipboard";
 import { haptic } from "../../lib/haptics";
 import { useRouter } from "expo-router";
@@ -56,7 +56,12 @@ export default function UserProfileScreen() {
 
   if (isLoading) {
     return (
-      <View style={[styles.container, { backgroundColor: theme.background }]}>
+      <View
+        style={[
+          styles.container,
+          { backgroundColor: getScreenBackground(theme) },
+        ]}
+      >
         <ActivityIndicator
           style={styles.loader}
           color={theme.primary}
@@ -69,7 +74,7 @@ export default function UserProfileScreen() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: theme.background }}
+      style={{ flex: 1, backgroundColor: getScreenBackground(theme) }}
       contentContainerStyle={styles.scroll}
     >
       <View style={[styles.header, { borderBottomColor: theme.border }]}>

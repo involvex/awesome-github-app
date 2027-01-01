@@ -7,12 +7,12 @@ import {
   View,
 } from "react-native";
 import type { SearchRepoItem, RepoSortOption } from "../../../lib/api/hooks";
+import { getScreenBackground, useAppTheme } from "../../../lib/theme";
 import { LanguageDot } from "../../../components/ui/LanguageDot";
 import { ChipFilter } from "../../../components/ui/ChipFilter";
 import { StatBar } from "../../../components/ui/StatBar";
 import { Avatar } from "../../../components/ui/Avatar";
 import { useSearch } from "../../../lib/api/hooks";
-import { useAppTheme } from "../../../lib/theme";
 import { Ionicons } from "@expo/vector-icons";
 import { useMemo, useState } from "react";
 import { useRouter } from "expo-router";
@@ -112,7 +112,12 @@ export default function AndroidAppsScreen() {
   const repos = data?.pages.flatMap(p => p as SearchRepoItem[]) ?? [];
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: getScreenBackground(theme) },
+      ]}
+    >
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
         <Pressable
           onPress={() => router.back()}
